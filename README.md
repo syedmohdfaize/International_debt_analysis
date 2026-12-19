@@ -1,4 +1,4 @@
-# 📈 International Debt Analysis
+# 🌍 International Debt Analysis
 This project provides an end-to-end analysis of international external debt using the World Bank International Debt Statistics (IDS) dataset.
 
 ## 🎯 Project Overview
@@ -70,17 +70,16 @@ The project covers the complete analytics lifecycle from raw data to final busin
 | debt | Debt value by different indicators in years |
 
 ## ⚙️ Installation and Setup
-#### 1. Clone Repository & Install Dependencies
+#### 1. Clone Repository
 ```powershell
 git clone https://github.com/syedmohdfaize/International_debt_analysis.git
 cd International-Debt-Analysis
-
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
+```
+#### 2. Install Python dependencies
+```powershell
 python -m pip install -r requirements.txt
 ```
-#### 2. Configure MySQL Database
+#### 3. Configure MySQL Database
 Ensure MySQL Server is installed and running.
 
 Create the environment file:
@@ -98,14 +97,9 @@ DB_PASSWORD=your_mysql_password
 DB_NAME=international_debt_analysis
 ```
 
-Run the SQL scripts in MySQL Workbench:
-
-1. `sql/01_create_database.sql`
-2. `sql/02_add_metadata_tables.sql`
-
 > Security:  Never commit your `.env` file to GitHub.
 
-#### 3. Import & Validate Data
+#### 4. Import & Validate Data
 ```powershell
 python data_import.py --stage-only
 ```
@@ -118,7 +112,7 @@ python data_import.py --confirm-replace
 
 > Important: Back up your database before running the production refresh. This command replaces data in six production tables.
 
-#### 4. Run Streamlit Dashboard
+#### 5. Run Streamlit Dashboard
 
 ```powershell
 python -m streamlit run app.py
